@@ -1,0 +1,182 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library System | Home</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            --accent-color: #00d2ff;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--primary-gradient);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Shapes */
+        .shape {
+            position: absolute;
+            z-index: -1;
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 10s infinite alternate;
+        }
+        .shape-1 { width: 300px; height: 300px; background: #00d2ff; top: 10%; left: 10%; }
+        .shape-2 { width: 400px; height: 400px; background: #9d50bb; bottom: 10%; right: 10%; animation-delay: 2s; }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(40px); }
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            padding: 25px 50px;
+            transition: 0.3s;
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: white !important;
+        }
+
+        .navbar-brand i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .nav-login {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 8px 25px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-login:hover {
+            background: white;
+            color: #203a43;
+            border-color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 80px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 800px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* Button Styling */
+        .btn-start {
+            background: var(--accent-color);
+            color: white;
+            padding: 15px 45px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 210, 255, 0.5);
+            color: white;
+            background: #00b4db;
+        }
+
+        .features-icons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="shape shape-1"></div>
+<div class="shape shape-2"></div>
+
+<nav class="navbar d-flex justify-content-between align-items-center">
+    <div class="navbar-brand">
+        <i class="fas fa-book-open"></i> Library<span>Hub</span>
+    </div>
+
+    <a href="{% url 'login' %}" class="nav-login">
+        <i class="fas fa-user-circle me-2"></i>Admin Login
+    </a>
+</nav>
+
+<div class="hero container">
+    <div class="hero-box mx-auto">
+        <h1>Welcome to Library</h1>
+        <p>A sophisticated digital space to manage, track, and explore your vast collection of books with ease.</p>
+
+        <a href="{% url 'login' %}" class="btn btn-start">
+            Get Started <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+
+        <div class="features-icons">
+            <i class="fas fa-search" title="Smart Search"></i>
+            <i class="fas fa-bolt" title="Fast Processing"></i>
+            <i class="fas fa-shield-alt" title="Secure Data"></i>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

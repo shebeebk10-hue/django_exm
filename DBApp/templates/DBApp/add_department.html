@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Department</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: sans-serif;
+        background-color: #f5f5f5;
+    }
+
+    /* HEADER */
+    .header {
+        background-color: #00bcd4;
+        color: white;
+        padding: 25px 40px;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    /* FULL PAGE CENTER */
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: calc(100vh - 80px);
+    }
+
+    /* BIG FORM CARD */
+    .card {
+        width: 600px;
+        background: white;
+        padding: 50px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .card h2 {
+        text-align: center;
+        font-size: 32px;
+        color: #00bcd4;
+        margin-bottom: 30px;
+    }
+
+    input {
+        width: 100%;
+        padding: 18px;
+        font-size: 18px;
+        margin: 15px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #00bcd4;
+        box-shadow: 0 0 8px rgba(0,188,212,0.3);
+    }
+
+    button {
+        width: 100%;
+        padding: 18px;
+        font-size: 20px;
+        background-color: #00bcd4;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+
+    button:hover {
+        background-color: #0097a7;
+    }
+
+    .back {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .back a {
+        color: #00bcd4;
+        font-size: 18px;
+        text-decoration: none;
+    }
+
+    .error {
+        color: red;
+        text-align: center;
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    🏢 Add Department
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Create New Department</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="dept_no" placeholder="Enter Department Number" required>
+
+            <input type="text" name="dept_name" placeholder="Enter Department Name" required>
+
+            <button type="submit">Add Department</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <div class="back">
+            <a href="{% url 'dashboard' %}">← Back to Dashboard</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

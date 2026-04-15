@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>View Department</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: sans-serif;
+        background-color: #f5f5f5;
+    }
+
+    /* HEADER */
+    .header {
+        background-color: #00bcd4;
+        color: white;
+        padding: 20px 30px;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    /* CONTAINER */
+    .container {
+        padding: 30px;
+    }
+
+    /* TABLE CARD */
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #00bcd4;
+        color: white;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    /* BUTTON */
+    .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 15px;
+        background-color: #00bcd4;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    .btn:hover {
+        background-color: #0097a7;
+    }
+
+    .empty {
+        text-align: center;
+        color: gray;
+        padding: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    📋 Department List
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>All Departments</h2>
+
+        <table>
+    <tr>
+        <th>Department No</th>
+        <th>Department Name</th>
+        <th>Actions</th> <!-- NEW -->
+    </tr>
+
+    {% for dept in departments %}
+    <tr>
+        <td>{{ dept.dept_no }}</td>
+        <td>{{ dept.dept_name }}</td>
+
+        <td>
+            <!-- EDIT BUTTON -->
+            <a href="{% url 'edit_department' dept.id %}" class="btn" style="background:#3498db;">
+                Edit
+            </a>
+
+            <!-- DELETE BUTTON -->
+            <form action="{% url 'delete_department' dept.id %}" method="POST" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn" style="background:#e74c3c;">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3" class="empty">No Departments Found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+        <a href="{% url 'dashboard' %}" class="btn">← Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
